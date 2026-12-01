@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+baxter_env/
+logs/
+runtime/*.log
+proof_packs/
+*.zip
+conf/market_candidates.json
+conf/watchlist_overrides.json

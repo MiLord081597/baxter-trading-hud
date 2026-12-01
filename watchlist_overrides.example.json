@@ -1,0 +1,7 @@
+{
+  "updated_utc": "2026-11-29T00:00:00Z",
+  "regime": "CAUTIOUS",
+  "risk_multiplier": 0.6,
+  "blocked_symbols": ["TQQQ", "UVXY", "GME", "AMC"],
+  "notes": "Example regime override config. Copy to conf/watchlist_overrides.json before running."
+}
