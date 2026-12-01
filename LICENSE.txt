@@ -1,0 +1,13 @@
+PROPRIETARY SOFTWARE LICENSE AGREEMENT — BAXTER TRADING HUD PACKAGE
+Copyright (c) 2026 Baxter Trading. All rights reserved.
+
+1. GRANT OF LICENSE
+Upon purchase, the Licensor grants the individual buyer ("Licensee") a non-exclusive, non-transferable, single-seat license to install, execute, and modify the source code and assets in this package strictly for personal or internal proprietary market research and trading workflows.
+
+2. RESTRICTIONS
+Licensee shall NOT:
+- Redistribute, sublicense, rent, lease, resell, or publish any part of this package (including modified derivatives) in public repositories, marketplaces, or commercial SaaS offerings.
+- Remove or alter any copyright or proprietary notices included in the files.
+
+3. DISCLAIMER OF WARRANTY & FINANCIAL RISK
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. NOTHING IN THIS PACKAGE CONSTITUTES FINANCIAL, INVESTMENT, OR TRADING ADVICE. ALL MARKET SCREENING OUTPUTS AND ANALYTICS ARE FOR EDUCATIONAL AND RESEARCH PURPOSES ONLY. LICENSEE ASSUMES ALL RISK FOR TRADING DECISIONS AND EXECUTION.
