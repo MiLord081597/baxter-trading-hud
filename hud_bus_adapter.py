@@ -140,7 +140,7 @@ def run() -> None:
     last_id = load_cursor()
     state = HUDState()
 
-    hud_api_url = os.environ.get("BAXTER_HUD_API_URL", "http://127.0.0.1:8082/hud/telemetry")
+    hud_api_url = os.environ.get("BAXTER_HUD_API_URL", "http://127.0.0.1:8000/hud/telemetry")
     kill_switch_file = TRADING_ROOT / "KILL_SWITCH"
 
     def sync_live_overlay() -> bool:
