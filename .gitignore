@@ -9,3 +9,5 @@ proof_packs/
 *.zip
 conf/market_candidates.json
 conf/watchlist_overrides.json
+telemetry_hud.svg
+.DS_Store
