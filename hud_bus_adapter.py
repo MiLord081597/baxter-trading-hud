@@ -132,6 +132,9 @@ def render_svg(state: HUDState) -> None:
 
 
 def run() -> None:
+    from license_guard import require_license
+    lic = require_license()
+    print(f"[*] License status: active={lic.get('active')} source={lic.get('source')}", flush=True)
     print("[*] Starting baxter-trading-hud event consumer...", flush=True)
     print(f"[*] DB: {DB_PATH}", flush=True)
     print(f"[*] Output: {SVG_TARGET}", flush=True)
