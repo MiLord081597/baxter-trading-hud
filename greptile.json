@@ -1,0 +1,31 @@
+{
+  "strictness": 2,
+  "commentTypes": ["logic", "syntax", "security"],
+  "triggerOnUpdates": false,
+  "shouldUpdateDescription": false,
+  "includeBranches": ["main"],
+  "ignorePatterns": "uv.lock\n*.lock\n**/*.egg-info/**\n**/__pycache__/**\n.pytest_cache/**\n.ruff_cache/**\n.semgrep/**\n*.db\n*.db-wal\n*.db-shm\n*.pem\n*.key\nlearned_weights.json",
+  "instructions": "Review Python 3.11 and FastAPI code with a focus on security, deterministic fail-closed behavior, and runtime reliability. Flag: (1) any hardcoded secrets, tokens, bearer strings, or unmasked secret/key prints or logs; (2) JWT verification that does not pin explicit algorithms (RS256/ES256/HS256) or fails open when secrets are empty; (3) outbound HTTP/HTTPS calls missing explicit timeouts or disabling TLS certificate verification (CERT_NONE / verify=False); (4) unauthenticated or missing HMAC/Vault-backed auth checks on control-plane FastAPI endpoints; (5) unhandled exceptions or missing fallback handling when optional telemetry files or local Vault/Ollama services are unavailable; (6) SQLite concurrency issues outside WAL mode or unparameterized SQL queries. Skip nitpicks on line length (E501 is ignored in ruff) or style already enforced by ruff.",
+  "rules": [
+    {
+      "id": "no-hardcoded-secrets-or-leaked-logs",
+      "rule": "Never commit hardcoded API keys, tokens, shared secrets, or print/log slices or raw values of credentials. All secrets must be injected at runtime from HashiCorp Vault (127.0.0.1:8200) or environment variables and fail closed if unset.",
+      "severity": "high"
+    },
+    {
+      "id": "strict-tls-and-timeouts",
+      "rule": "Every outbound HTTP/HTTPS client call (requests, httpx, urllib) must specify an explicit timeout and keep TLS certificate verification enabled (never CERT_NONE or verify=False without a custom CA bundle).",
+      "severity": "high"
+    },
+    {
+      "id": "fastapi-control-plane-auth",
+      "rule": "All state-mutating or control-plane FastAPI routes must enforce constant-time token verification (hmac.compare_digest) or pinned JWT algorithm allowlists, failing closed with 401/500 when auth configuration is missing.",
+      "severity": "high"
+    },
+    {
+      "id": "deterministic-telemetry-fallbacks",
+      "rule": "Telemetry and HUD endpoints must handle missing optional state files (such as learned_weights.json) deterministically without raising 500 errors.",
+      "severity": "medium"
+    }
+  ]
+}
