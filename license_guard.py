@@ -37,7 +37,7 @@ def _load_cache(cache_path: Path) -> dict[str, Any]:
         return {}
     try:
         return json.loads(cache_path.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError, TypeError):
         return {}
 
 

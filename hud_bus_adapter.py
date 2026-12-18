@@ -77,7 +77,7 @@ def load_cursor() -> int:
     if CURSOR_FILE.exists():
         try:
             return int(json.loads(CURSOR_FILE.read_text(encoding="utf-8")).get("last_id", 0))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError):
             return 0
     return 0
 
@@ -166,8 +166,8 @@ def run() -> None:
                     if state.account_id != live_acct:
                         state.account_id = live_acct
                         changed = True
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError) as acct_err:
+            print(f"[!] Live account read skipped: {acct_err}", flush=True)
         return changed
 
     if last_id > 0:
@@ -200,7 +200,7 @@ def run() -> None:
         except KeyboardInterrupt:
             print("\n[!] Shutting down HUD telemetry renderer.", flush=True)
             break
-        except Exception as err:
+        except (OSError, ValueError, TypeError, KeyError, RuntimeError) as err:
             print(f"[-] Error polling event bus: {err}", flush=True)
             time.sleep(1.0)
 
