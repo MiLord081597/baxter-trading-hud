@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import os
 import sys
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping, Protocol
+from typing import Any, Protocol
 
 TELEMETRY_ENABLED_ENV = "BAXTER_TOPSTEPX_TELEMETRY_ENABLED"
 ORDER_ENTRY_ENABLED_ENV = "BAXTER_TOPSTEPX_ORDER_ENTRY_ENABLED"
